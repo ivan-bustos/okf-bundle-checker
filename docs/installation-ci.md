@@ -93,17 +93,20 @@ checksum alongside that exact artifact. This **Linux shell** example runs
 from the source root:
 
 ```sh
-npm ci --ignore-scripts
-npm run build
 CHECKER_SOURCE="$PWD"
 PACKAGE_DIR="$(mktemp -d)"
 INSTALL_DIR="$(mktemp -d)"
 # Use a writable cache in CI images without a writable home directory.
 export npm_config_cache="$INSTALL_DIR/npm-cache"
-npm pack --ignore-scripts --pack-destination "$PACKAGE_DIR"
-sha256sum "$PACKAGE_DIR/okf-bundle-checker-1.0.0-beta.1.tgz"
+npm ci --ignore-scripts
+npm run build
+PACK_JSON="$(npm pack --json --ignore-scripts --pack-destination "$PACKAGE_DIR")" || exit 1
+TARBALL_NAME="$(printf '%s\n' "$PACK_JSON" | node -p \
+  'JSON.parse(require("node:fs").readFileSync(0, "utf8"))[0].filename')" || exit 1
+TARBALL="$PACKAGE_DIR/$TARBALL_NAME"
+sha256sum "$TARBALL"
 npm install --ignore-scripts --no-audit --no-fund \
-  --prefix "$INSTALL_DIR" "$PACKAGE_DIR/okf-bundle-checker-1.0.0-beta.1.tgz"
+  --prefix "$INSTALL_DIR" "$TARBALL"
 "$INSTALL_DIR/node_modules/.bin/okf-checker" check \
   "$CHECKER_SOURCE/examples/ci/bundles/passing" \
   --config "$CHECKER_SOURCE/examples/ci/policies/default.yml"
