@@ -9,28 +9,25 @@ checker for local workflows and CI. Catch structural violations, broken local
 links and missing index coverage without uploading your bundle or executing its
 contents. Standards compliance and configurable quality advice stay separate.
 
-**Source beta: `1.0.0-beta.2`, targeting OKF v0.3 with v0.2 compatibility.**
-This version is not published. See the [v0.3 support audit and limitations](docs/v03-support.md)
-and [release status](docs/release-readiness.md). A root version declaration selects
+**`1.0.0-beta.2` targets OKF v0.3 and still supports v0.2.**
+See the [v0.3 support audit and limitations](docs/v03-support.md). A root version declaration selects
 the profile; unversioned input defaults to v0.2. This is a validator beta, not a
 complete OKF consumer or stable 1.0 release.
 
 ## Quick start
 
-The previously published beta.1 supports v0.2. To use that version:
+Use Node **22 or 24**. To install this exact beta from npm:
 
 ```sh
-npx okf-bundle-checker@1.0.0-beta.1 ./knowledge
+npx okf-bundle-checker@1.0.0-beta.2 ./knowledge
 ```
 
 Omit the directory to check the current directory. The `check` subcommand remains
 supported but is no longer required. Validation is read-only; there is no `--fix`.
 The shorthand is available starting with alpha.2.
 
-For the new v0.3 beta, use this checkout or a locally packed tarball; do not
-expect beta.2 to exist on npm until a separate maintainer publication.
-
-Use Node **22 or 24**. From a checkout or extracted source archive of this version:
+If the registry version isn't available, use a [local tarball](docs/installation-ci.md#install-a-local-npm-tarball)
+or run from a checkout of this version:
 
 ```sh
 npm ci --ignore-scripts
@@ -88,7 +85,6 @@ directory must already exist outside the bundle. See the
   `error`. Promoting quality to an error does not make it standards noncompliance.
 - **Opt-in freshness, Q010:** flag concepts at or past their `stale_after` deadline.
   Off by default; use warning or error severity and an optional fixed clock.
-  This is an unreleased source-checkout feature, not in the published beta.1.
   See [freshness configuration](docs/configuration.md#opt-in-freshness-and-reproducible-checks).
 - **Bounded, read-only validation:** no followed bundle symlinks, no execution of
   YAML or Markdown content, case-sensitive logical links and reports written

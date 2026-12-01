@@ -1,6 +1,6 @@
 # OKF v0.3 beta: normative audit and supported scope
 
-`1.0.0-beta.2` is an **unpublished validator beta**, not a complete OKF consumer.
+`1.0.0-beta.2` is a **validator beta**, not a complete OKF consumer.
 Authority is [SPEC.md at 527e81aff55992be21507e97004286789126f88c](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md),
 Version 0.3, checked on 2026-11-19. [The pin](spec-pin-v03.json) records
 its SHA-256 and byte count. The upstream validator is not the normative source.

@@ -649,8 +649,7 @@ Use Q009 as structural authoring guidance, not as an execution or security audit
 ## Q010: Freshness deadline
 
 **Policy:** quality; default `off`; configure `rules.Q010` as `off`, `warning`,
-or `error`. This is an **unreleased source-checkout feature**, not in published
-beta.1. Source: [§5.5][spec].
+or `error`. Available in beta.2. Source: [§5.5][spec].
 
 **Triggers:** a valid supplied `stale_after` has been reached or passed:
 `now >= stale_after`. Equality is stale. The rule uses one reference instant for
