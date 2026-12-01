@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.2 — Unreleased
+## 1.0.0-beta.2
 
 - Add explicit OKF 0.3 dispatch from root metadata or configuration, retaining
   unversioned/v0.2 behavior and existing CLI exit/report contracts.
@@ -12,7 +12,6 @@
 - Pin the normative 0.3 spec at 527e81aff55992be21507e97004286789126f88c.
   See [the audit](docs/v03-support.md) for supported scope and explicit limits.
   No trust tiers, path-field graph, runtime execution or attestation are claimed.
-- No tag, npm publication, merge or deployment accompanies this source beta.
 
 ### Freshness changes carried forward from main
 
@@ -25,7 +24,7 @@
 - Preserve accepted ISO forms, offsets and exact fractional-second boundaries;
   document POSIX normalization of hour 24 and accepted second 60.
 - Add synthetic default, strict, warning and threshold CI freshness cases and
-  installed-package checks. This source beta does not imply npm publication.
+  installed-package checks.
 
 ## 1.0.0-beta.1
 

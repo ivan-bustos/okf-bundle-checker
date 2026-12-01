@@ -127,7 +127,7 @@ linear scaling, worst-case behavior or a memory ceiling. The configured safety
 budgets remain documented separately; adversarial structures can cost much more
 than these representative corpora. No network or computation work is included.
 
-## Opt-in freshness regression coverage (unreleased)
+## Opt-in freshness regression coverage (beta.2)
 
 `test/freshness.test.mjs` verifies Q010 is off by default, Q008 acceptance is
 unchanged, and `now >= stale_after` emits only quality findings. Coverage includes
