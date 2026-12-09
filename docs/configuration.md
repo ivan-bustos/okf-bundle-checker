@@ -13,8 +13,8 @@ normalization, freshness and computation differences from the v0.2 examples belo
 
 
 The `okf-checker check` command implements the local/CI contract for the
-`1.0.0-beta.1` beta. See [installation and CI](installation-ci.md) for source,
-local-package and conditional npm installation options.
+`1.0.0-beta.2` beta. See [installation and CI](installation-ci.md) for npm,
+source and local tarball options.
 
 ```sh
 node dist/cli.js check ./knowledge
@@ -121,8 +121,7 @@ repeated Q005 findings when one entry supplies meaningful descriptive text.
 
 ## Opt-in freshness and reproducible checks
 
-Q010 is an **unreleased source-checkout feature**; it is not in published beta.1.
-It reports a quality finding when the reference instant is **at or after** a
+Q010 is available in **beta.2**. It reports a quality finding when the reference instant is **at or after** a
 concept's valid `stale_after` (`now >= stale_after`, pinned §5.5). There is no
 extra age threshold. Missing deadlines are allowed; malformed supplied deadlines
 belong to Q008 and are skipped by Q010 even if Q008 is off. `draft`, `stable`,

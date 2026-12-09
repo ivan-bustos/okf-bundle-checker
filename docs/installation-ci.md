@@ -1,16 +1,10 @@
 # Installation and portable CI
 
-**Current source version: 1.0.0-beta.2 (unpublished).** Build this checkout or
-use its locally packed tarball for OKF v0.3. Registry commands below describe
-the previously published v0.2 beta.1, not the new beta. See the
-[v0.3 support audit](v03-support.md) and [release status](release-readiness.md).
-
 ## Version and supported targets
 
-This guide targets **`okf-bundle-checker@1.0.0-beta.1`**, with the command
-`okf-checker`. It is published on npm and is a beta prerelease, not a stable 1.0
-release. Both `latest` and `beta` currently select beta.1. The source and
-local-package options below also work independently of registry availability.
+This guide targets **`okf-bundle-checker@1.0.0-beta.2`**, with the command
+`okf-checker`. This is a beta prerelease, not stable 1.0. If this version is not
+available from npm, use the source or local tarball option below.
 
 Use Node **22 or 24**. The CI matrix covers both Node lines on Linux, Windows and
 macOS. The CLI is Node-based and uses no OS-specific validator executable. The
@@ -18,29 +12,25 @@ engine range does not establish support for untested Node majors or every OS
 version. Check the [CI results](https://github.com/ivan-bustos/okf-bundle-checker/actions/workflows/check.yml)
 for the exact revision: a configured matrix is not a passing result.
 
-Validation targets OKF v0.2 at
-`0b87c52c6ef999286c745e19998fdfcd03d5dbee`. The checked-in
-[`spec-pin.json`](spec-pin.json) records the source and checksum. Validation does
-not download that source or consult a moving branch.
+Beta.2 validates against pinned [OKF v0.3](spec-pin-v03.json) and [v0.2](spec-pin.json)
+specifications without downloading them. The root declaration selects the profile;
+unversioned bundles default to v0.2. See the [v0.3 support audit](v03-support.md).
 
 ## Short invocation
 
-The current checkout accepts a directory directly, or defaults to the current
-working directory when omitted. This shorthand is available starting with alpha.2.
+Supply the bundle directory, or omit it to check your current directory.
 
 ```sh
-npx okf-bundle-checker ./knowledge
-# Explicitly follow the beta tag:
-npx okf-bundle-checker@beta ./knowledge
-# Run this only while your working directory is the intended bundle:
-npx okf-bundle-checker
+npx okf-bundle-checker@1.0.0-beta.2 ./knowledge
+# Run this only from the intended bundle directory:
+npx okf-bundle-checker@1.0.0-beta.2
 ```
 
 A locally installed reviewed tarball can instead be selected offline with
 `npx --offline okf-bundle-checker ./knowledge`. Without a local installation,
 unqualified `npx okf-bundle-checker` resolves the registry's `latest` tag, not its
-`beta` tag; both tags currently select `1.0.0-beta.1`. For reproducible CI, use an
-exact version rather than a moving tag. Do not substitute `npx check`: that is a different npm package.
+`beta` tag. Use an exact version for reproducible CI. Do not substitute
+`npx check`: that is a different npm package.
 
 `okf-checker check <directory>` remains supported. Bare `check` and `inspect`
 are reserved commands; use `./check` or `./inspect` for directories with those
@@ -133,13 +123,10 @@ temporary directories when their artifacts and reports are no longer needed.
 
 ## Install from npm
 
-Version `1.0.0-beta.1` is available from the project's npm package. Verify the
-package metadata points to this repository before installing it.
-
-From a consuming project, pin the version explicitly:
+Pin the version explicitly from a consuming project:
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund --save-dev --save-exact okf-bundle-checker@1.0.0-beta.1
+npm install --ignore-scripts --no-audit --no-fund --save-dev --save-exact okf-bundle-checker@1.0.0-beta.2
 ./node_modules/.bin/okf-checker check ./knowledge --config ./policy.yml
 ```
 
@@ -179,9 +166,8 @@ each status explicitly. The runner also verifies the broken-link bundle exits 0
 under default warning severity, and exits 1 with `--fail-on warning` without
 changing its quality layer. Fixed-clock freshness cases additionally prove that
 a reached deadline passes by default and fails only under an opted-in Q010 gate.
-See [freshness configuration](configuration.md#opt-in-freshness-and-reproducible-checks);
-this feature is not in the published beta.1. The runner
-also checks those cases against the locally installed tarball during `npm run smoke`.
+See [freshness configuration](configuration.md#opt-in-freshness-and-reproducible-checks).
+The runner also checks those cases against the locally installed tarball during `npm run smoke`.
 Its own exit code is 0 only when all expected results
 and reports match, otherwise 1. This harness exit is distinct from checker exit 2.
 
